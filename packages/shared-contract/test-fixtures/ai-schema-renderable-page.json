@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "id": "applicant-section",
+      "type": "Section",
+      "props": {
+        "title": "Applicant details",
+        "description": "Synthetic schema renderer fixture"
+      }
+    },
+    {
+      "id": "legacy-age",
+      "type": "InsuranceInput",
+      "sectionId": "applicant-section",
+      "props": {
+        "fieldName": "legacyAge",
+        "label": "Legacy age",
+        "inputType": "number",
+        "min": 18,
+        "max": 80
+      }
+    },
+    {
+      "id": "applicant-name",
+      "type": "TextInput",
+      "sectionId": "applicant-section",
+      "props": {
+        "fieldName": "applicantName",
+        "label": "Applicant name",
+        "required": true,
+        "inputType": "text",
+        "maxLength": 120
+      }
+    },
+    {
+      "id": "dependents",
+      "type": "NumberInput",
+      "sectionId": "applicant-section",
+      "props": {
+        "fieldName": "dependents",
+        "label": "Number of dependents",
+        "min": 0,
+        "max": 10
+      }
+    },
+    {
+      "id": "coverage",
+      "type": "CurrencyInput",
+      "sectionId": "applicant-section",
+      "props": {
+        "fieldName": "coverage",
+        "label": "Coverage amount",
+        "currencyCode": "CAD",
+        "min": 1000
+      }
+    },
+    {
+      "id": "birth-date",
+      "type": "DateInput",
+      "sectionId": "applicant-section",
+      "props": {
+        "fieldName": "birthDate",
+        "label": "Date of birth"
+      }
+    },
+    {
+      "id": "contact-method",
+      "type": "SelectInput",
+      "sectionId": "applicant-section",
+      "props": {
+        "fieldName": "contactMethod",
+        "label": "Contact method",
+        "options": [
+          {
+            "label": "Email",
+            "value": "email"
+          }
+        ]
+      }
+    },
+    {
+      "id": "smoking",
+      "type": "RadioGroup",
+      "sectionId": "applicant-section",
+      "props": {
+        "fieldName": "smoking",
+        "label": "Smoking status",
+        "options": [
+          {
+            "label": "No",
+            "value": "no"
+          }
+        ]
+      }
+    },
+    {
+      "id": "marketing",
+      "type": "Checkbox",
+      "sectionId": "applicant-section",
+      "props": {
+        "fieldName": "marketing",
+        "label": "Marketing updates"
+      }
+    },
+    {
+      "id": "consent",
+      "type": "ConsentCheckbox",
+      "sectionId": "applicant-section",
+      "props": {
+        "fieldName": "consent",
+        "label": "I agree to the terms",
+        "required": true,
+        "termsText": "Synthetic consent text."
+      }
+    },
+    {
+      "id": "address",
+      "type": "AddressGroup",
+      "sectionId": "applicant-section",
+      "props": {
+        "fieldName": "address",
+        "label": "Applicant address",
+        "countryOptions": [
+          {
+            "label": "Canada",
+            "value": "CA"
+          }
+        ]
+      }
+    },
+    {
+      "id": "beneficiaries",
+      "type": "RepeatableGroup",
+      "sectionId": "applicant-section",
+      "props": {
+        "fieldName": "beneficiaries",
+        "label": "Beneficiaries",
+        "maxItems": 3,
+        "fields": [
+          {
+            "key": "name",
+            "label": "Beneficiary name",
+            "type": "text"
+          },
+          {
+            "key": "age",
+            "label": "Beneficiary age",
+            "type": "number",
+            "min": 0,
+            "max": 120
+          },
+          {
+            "key": "since",
+            "label": "Beneficiary date",
+            "type": "date"
+          },
+          {
+            "key": "relationship",
+            "label": "Relationship",
+            "type": "select",
+            "options": [
+              {
+                "label": "Child",
+                "value": "child"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "risk-level",
+      "type": "RiskSelect",
+      "props": {
+        "options": [
+          {
+            "label": "Standard",
+            "value": "standard"
+          }
+        ]
+      }
+    }
+  ]
+}

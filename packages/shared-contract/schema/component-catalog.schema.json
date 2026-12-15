@@ -1,0 +1,879 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "components": {
+      "type": "object",
+      "properties": {
+        "InsuranceInput": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "fieldName": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "inputType": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "number",
+                    "date"
+                  ]
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        },
+        "TextInput": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "fieldName": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "helpText": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "inputType": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "email",
+                    "tel"
+                  ]
+                },
+                "placeholder": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "minLength": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "maxLength": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                }
+              },
+              "required": [
+                "fieldName",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        },
+        "NumberInput": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "fieldName": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "helpText": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "fractionDigits": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4
+                }
+              },
+              "required": [
+                "fieldName",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        },
+        "CurrencyInput": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "fieldName": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "helpText": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "currencyCode": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$"
+                },
+                "fractionDigits": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "fieldName",
+                "label",
+                "currencyCode"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        },
+        "DateInput": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "fieldName": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "helpText": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "minDate": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                },
+                "maxDate": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                }
+              },
+              "required": [
+                "fieldName",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        },
+        "SelectInput": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "fieldName": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "helpText": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "placeholder": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "options": {
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "dependsOnFieldName": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "optionsByParentValue": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "additionalProperties": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120
+                        },
+                        "value": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              "required": [
+                "fieldName",
+                "label",
+                "options"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        },
+        "RadioGroup": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "fieldName": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "helpText": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "vertical",
+                    "horizontal"
+                  ]
+                },
+                "options": {
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "fieldName",
+                "label",
+                "options"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        },
+        "Checkbox": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "fieldName": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "helpText": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "fieldName",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        },
+        "ConsentCheckbox": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "fieldName": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "termsText": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "termsUrl": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "fieldName",
+                "label",
+                "required",
+                "termsText"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        },
+        "Section": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "step": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        },
+        "AddressGroup": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "fieldName": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "includeLine2": {
+                  "type": "boolean"
+                },
+                "countryOptions": {
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "fieldName",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        },
+        "RepeatableGroup": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "fieldName": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "minItems": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "maxItems": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "addButtonLabel": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "removeButtonLabel": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "fields": {
+                  "minItems": 1,
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "required": {
+                            "type": "boolean"
+                          },
+                          "type": {
+                            "type": "string",
+                            "const": "text"
+                          },
+                          "inputType": {
+                            "type": "string",
+                            "enum": [
+                              "text",
+                              "email",
+                              "tel"
+                            ]
+                          },
+                          "maxLength": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "required": {
+                            "type": "boolean"
+                          },
+                          "type": {
+                            "type": "string",
+                            "const": "number"
+                          },
+                          "min": {
+                            "type": "number"
+                          },
+                          "max": {
+                            "type": "number"
+                          },
+                          "fractionDigits": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "required": {
+                            "type": "boolean"
+                          },
+                          "type": {
+                            "type": "string",
+                            "const": "date"
+                          },
+                          "minDate": {
+                            "type": "string",
+                            "format": "date",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                          },
+                          "maxDate": {
+                            "type": "string",
+                            "format": "date",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "required": {
+                            "type": "boolean"
+                          },
+                          "type": {
+                            "type": "string",
+                            "const": "select"
+                          },
+                          "options": {
+                            "minItems": 1,
+                            "maxItems": 100,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 120
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 120
+                                }
+                              },
+                              "required": [
+                                "label",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label",
+                          "type",
+                          "options"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "fieldName",
+                "label",
+                "fields"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        },
+        "RiskSelect": {
+          "type": "object",
+          "properties": {
+            "props": {
+              "type": "object",
+              "properties": {
+                "options": {
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "options"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "props"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "InsuranceInput",
+        "TextInput",
+        "NumberInput",
+        "CurrencyInput",
+        "DateInput",
+        "SelectInput",
+        "RadioGroup",
+        "Checkbox",
+        "ConsentCheckbox",
+        "Section",
+        "AddressGroup",
+        "RepeatableGroup",
+        "RiskSelect"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "components"
+  ],
+  "additionalProperties": false
+}

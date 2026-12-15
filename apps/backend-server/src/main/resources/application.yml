@@ -1,0 +1,39 @@
+server:
+  port: 8080
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: my-low-code-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/my_lowcode}
+    username: ${DB_USERNAME:my_app}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+app:
+  cors:
+    allowed-origin: ${WEB_ORIGIN:http://localhost:5173}
+  rules:
+    max-upload-bytes: 5242880
+  ai:
+    base-url: ${AI_BASE_URL:}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:qwen3.7-plus}
+    timeout-seconds: 30
+
+logging:
+  level:
+    com.my: INFO
